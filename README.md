@@ -4,7 +4,7 @@
 
 ![牧雲人](cover.png)
 
-**[直接在瀏覽器玩](https://coge674-stack.github.io/muyunren/)**　·　**[下載 Android App](https://coge674-stack.github.io/muyunren/muyunren.apk)**
+**[直接在瀏覽器玩](https://coge674-stack.github.io/muyunren/)**　·　**[下載 Android App](https://github.com/coge674-stack/muyunren/raw/main/docs/muyunren.apk)**
 
 - 八個區域、七隻 Boss，每隻都有自己的招式和表情
 - 十種羊，帶三隻上路，排在一起會互相配合
