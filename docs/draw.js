@@ -1,0 +1,4 @@
+// runs in the background: turns a pose into pixels so the game loop never waits for it
+importScripts('px3.js', 'models.js', 'beasts.js');
+const C = new Map(), fake = (w, h) => { const k = w * 1000 + h; if (!C.has(k)) { const g = () => ({ createImageData: (w, h) => ({ data: new Uint8ClampedArray(w * h * 4) }), putImageData() { } }); C.set(k, { width: w, height: h, g: g(), em: { width: w, height: h, g: g() } }); } return C.get(k); };
+onmessage = ({ data: q }) => { const c = fake(q.w, q.h); c.any = 0; MODEL.D[q.m](q.p); PX.render(c, q.ox, q.oy, q.y, q.o); if (q.raw) { const r = PX.cut(c, q.old); postMessage({ id: q.id, a: r.a.buffer, r: r.r, bb: r.bb }, [r.a.buffer]); return; } const a = c.img.data.slice().buffer, e = c.any ? c.em.img.data.slice().buffer : null; postMessage({ id: q.id, a, e }, e ? [a, e] : [a]); };

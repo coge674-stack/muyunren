@@ -1,0 +1,5 @@
+*.jks
+*.keystore
+pw.txt
+密碼.txt
+*.idsig
